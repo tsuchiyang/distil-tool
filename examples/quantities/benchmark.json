@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "id": "zero-and-missing",
+      "split": "dev",
+      "task": "Rows A and B have quantities 0 and null. Return a JSON object with a labels array in row order. Use valid, missing or invalid.",
+      "checks": [
+        {
+          "id": "classifications",
+          "pointer": "/labels",
+          "op": "equals",
+          "expected": [
+            "valid",
+            "missing"
+          ],
+          "description": "Every row has the correct classification in input order."
+        }
+      ],
+      "rubric": [],
+      "reference_answer": "{\"labels\":[\"valid\",\"missing\"]}"
+    },
+    {
+      "id": "fraction-and-stock",
+      "split": "holdout",
+      "task": "Rows C, D and E have quantities 3, 1.5 and an empty cell. Return a JSON object with a labels array in row order. Use valid, missing or invalid.",
+      "checks": [
+        {
+          "id": "classifications",
+          "pointer": "/labels",
+          "op": "equals",
+          "expected": [
+            "valid",
+            "invalid",
+            "missing"
+          ],
+          "description": "Every row has the correct classification in input order."
+        }
+      ],
+      "rubric": [],
+      "reference_answer": "{\"labels\":[\"valid\",\"invalid\",\"missing\"]}"
+    }
+  ]
+}

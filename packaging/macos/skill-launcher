@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+here=$(CDPATH='' cd "$(dirname "$0")" && pwd -P)
+root=$(CDPATH='' cd "$here/../../.." && pwd -P)
+arch=$(uname -m)
+python="$root/distil-tool-runtime/python-@PYTHON_BUILD@-$arch/bin/python3.14"
+if [ -x "$python" ]; then
+    exec "$python" -I -B "$here/distil.py" "$@"
+fi
+if [ -x "$root/distil-tool" ]; then
+    exec "$root/distil-tool" "$@"
+fi
+printf '%s\n' 'Run Install.command to install the bundled Python runtime.' >&2
+exit 1

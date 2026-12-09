@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distil-tool"
+version = "0.1.2"
+description = "Compile evidence-backed capabilities into tested Agent Skills"
+license = {file = "LICENSE"}
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+distil-tool = "distil_tool.__main__:main"
+
+[tool.setuptools]
+packages = ["distil_tool"]
+
+
+[tool.setuptools.data-files]
+"share/distil-tool/skill" = ["skills/distil-tool/SKILL.md"]
+"share/distil-tool/skill/scripts" = ["skills/distil-tool/scripts/distil.py"]
